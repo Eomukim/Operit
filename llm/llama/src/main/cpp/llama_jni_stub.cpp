@@ -64,7 +64,9 @@ static llama_sampler * createSamplerChain(
     llama_sampler * chain = llama_sampler_chain_init(sparams);
     if (!chain) return nullptr;
 
+    const int32_t nVocab = vocab != nullptr ? llama_vocab_n_tokens(vocab) : 0;
     llama_sampler_chain_add(chain, llama_sampler_init_penalties(
+            nVocab,
             penaltyLastN,
             repeatPenalty,
             frequencyPenalty,
