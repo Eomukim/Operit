@@ -1,8 +1,8 @@
 buildscript {
     val objectboxVersion by extra("5.3.0")
     repositories {
+        google()
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/"); name = "MavenCentralGoogleMirror" }
-        maven { url = uri("https://maven.aliyun.com/repository/public"); name = "AliyunPublicMirror" }
         mavenCentral()
     }
     dependencies {
