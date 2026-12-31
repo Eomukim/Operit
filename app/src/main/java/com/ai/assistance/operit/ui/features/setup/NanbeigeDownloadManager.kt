@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 import okhttp3.Call
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import kotlin.coroutines.coroutineContext
 
 sealed class NanbeigeDownloadState {
     object Idle : NanbeigeDownloadState()
