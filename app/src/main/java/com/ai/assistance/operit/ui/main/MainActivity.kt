@@ -45,6 +45,7 @@ import com.ai.assistance.operit.data.updates.UpdateStatus
 import com.ai.assistance.operit.ui.common.NavItem
 import com.ai.assistance.operit.ui.features.agreement.screens.AgreementScreen
 import com.ai.assistance.operit.ui.features.permission.screens.PermissionGuideScreen
+import com.ai.assistance.operit.ui.features.setup.NanbeigeSetupScreen
 import com.ai.assistance.operit.ui.features.startup.screens.PluginLoadingScreenWithState
 import com.ai.assistance.operit.ui.features.startup.screens.PluginLoadingState
 import com.ai.assistance.operit.ui.features.startup.screens.LocalPluginLoadingState
@@ -96,6 +97,9 @@ class MainActivity : ComponentActivity() {
 
     // 是否显示权限引导界面
     private var showPermissionGuide by mutableStateOf(false)
+
+    // Nanbeige 首次运行模型准备是否已完成
+    private var nanbeigeSetupDone by mutableStateOf(false)
 
     // 存储待处理的分享文件URIs
     private var pendingSharedFileUris: List<Uri>? = null
@@ -633,6 +637,15 @@ class MainActivity : ComponentActivity() {
                                         showPermissionGuide = false
                                         // 权限设置完成后，启动插件加载并更新内容
                                         startPluginLoading()
+                                        setAppContent()
+                                    }
+                            )
+                        }
+                        // Nanbeige 模型首次准备界面（自动下载/已有文件自动注册）
+                        else if (!nanbeigeSetupDone) {
+                            NanbeigeSetupScreen(
+                                    onSetupComplete = {
+                                        nanbeigeSetupDone = true
                                         setAppContent()
                                     }
                             )

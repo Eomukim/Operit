@@ -10,8 +10,8 @@
 
 #if defined(OPERIT_HAS_LLAMA_CPP) && OPERIT_HAS_LLAMA_CPP
 #include "chat.h"
+#include "json.h"
 #include "llama.h"
-#include "nlohmann/json.hpp"
 #include <cstdlib>
 #include <ctime>
 #include <algorithm>
@@ -1002,10 +1002,11 @@ Java_com_ai_assistance_llama_LlamaNative_nativeApplyChatTemplate(
 
     try {
         const common_chat_params params = common_chat_templates_apply(session->chatTemplates.get(), inputs);
-        if (params.prompt.empty()) {
+        const std::string prompt = params.prompt.str();
+        if (prompt.empty()) {
             return nullptr;
         }
-        return bytesUtf8ToJstring(env, params.prompt);
+        return bytesUtf8ToJstring(env, prompt);
     } catch (const std::exception & e) {
         LOGE("Failed to apply chat template: %s", e.what());
         return nullptr;
@@ -1039,10 +1040,10 @@ Java_com_ai_assistance_llama_LlamaNative_nativeApplyStructuredChatTemplate(
     const bool previousHasParser = session->hasToolCallParser;
 
     try {
-        const auto messages = nlohmann::ordered_json::parse(messagesStr);
+        const auto messages = common_json::parse(messagesStr);
         const auto tools = toolsStr.empty()
-            ? nlohmann::ordered_json()
-            : nlohmann::ordered_json::parse(toolsStr);
+            ? common_json()
+            : common_json::parse(toolsStr);
 
         common_chat_templates_inputs inputs;
         inputs.messages = common_chat_msgs_parse_oaicompat(messages);
@@ -1055,17 +1056,15 @@ Java_com_ai_assistance_llama_LlamaNative_nativeApplyStructuredChatTemplate(
         inputs.use_jinja = true;
 
         const common_chat_params params = common_chat_templates_apply(session->chatTemplates.get(), inputs);
-        if (params.prompt.empty()) {
+        const std::string prompt = params.prompt.str();
+        if (prompt.empty()) {
             return nullptr;
         }
 
         session->toolCallGrammar = buildToolCallGrammarConfig(params);
         session->toolCallParserParams = common_chat_parser_params(params);
-        session->toolCallParserParams.parse_tool_calls = true;
+        session->toolCallParserParams.parser = params.parser;
         session->hasToolCallParser = !params.parser.empty();
-        if (session->hasToolCallParser) {
-            session->toolCallParserParams.parser.load(params.parser);
-        }
 
         if (!rebuildSamplerForSession(session)) {
             session->toolCallGrammar = previousConfig;
@@ -1076,7 +1075,7 @@ Java_com_ai_assistance_llama_LlamaNative_nativeApplyStructuredChatTemplate(
             return nullptr;
         }
 
-        return bytesUtf8ToJstring(env, params.prompt);
+        return bytesUtf8ToJstring(env, prompt);
     } catch (const std::exception & e) {
         session->toolCallGrammar = previousConfig;
         session->toolCallParserParams = previousParserParams;
@@ -1113,14 +1112,14 @@ Java_com_ai_assistance_llama_LlamaNative_nativeParseToolCallResponse(
     }
 
     try {
-        const common_chat_msg parsed = common_chat_parse(contentStr, false, session->toolCallParserParams);
+        const common_chat_msg parsed = common_chat_parse(common_chat_input(contentStr), false, session->toolCallParserParams);
         if (parsed.tool_calls.empty()) {
             return nullptr;
         }
 
-        auto normalized = nlohmann::ordered_json::object();
+        auto normalized = common_json::object();
         normalized["tool_calls"] = parsed.to_json_oaicompat()["tool_calls"];
-        return bytesUtf8ToJstring(env, normalized.dump());
+        return bytesUtf8ToJstring(env, normalized.dump_safe());
     } catch (const std::exception & e) {
         LOGE("Failed to parse tool-call response: %s", e.what());
         return nullptr;

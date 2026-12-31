@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nanbeige_setup_title">Nanbeige4.3-3B 모델 준비</string>
+    <string name="nanbeige_setup_intro">Operit을 열자마자 로컬 에이전트를 쓸 수 있도록 Nanbeige4.3-3B-Uncensored 모델(Q4_K_M, 약 2.57 GB)을 자동으로 내려받습니다. 모델 파일이 이미 있으면 바로 등록하고 채팅 화면으로 넘어갑니다.</string>
+    <string name="nanbeige_setup_model_file">모델 파일: %1$s</string>
+    <string name="nanbeige_setup_model_size">파일 크기: %1$s바이트 (약 2.57 GB, 내려받은 뒤 크기를 검증합니다)</string>
+    <string name="nanbeige_setup_model_repo">출처: hletrd/Nanbeige4.3-3B-Uncensored-GGUF (Apache-2.0)</string>
+    <string name="nanbeige_setup_open_model_page">Hugging Face 모델 페이지 열기</string>
+    <string name="nanbeige_setup_token_label">Hugging Face 토큰 (선택)</string>
+    <string name="nanbeige_setup_token_hint">이 모델 저장소는 Hugging Face 자동 승인(gated) 저장소입니다. 모델 페이지에서 HF 로그인 후 약관에 동의하고 Read 토큰(Access Token)을 발급해 붙여넣으면 자동으로 내려받습니다. 토큰은 앱 메모리에만 쓰이고 저장되지 않습니다.</string>
+    <string name="nanbeige_setup_gate_error">Hugging Face가 이 모델 저장소에 대한 접근을 로그인 사용자로 제한하고 있습니다(gated, HTTP 401). ① 위의 [Hugging Face 모델 페이지 열기]로 페이지를 열어 로그인 후 약관에 동의하세요(자동 승인). ② Hugging Face의 Settings → Access Tokens에서 Read 권한 토큰을 만들어 위 토큰 칸에 붙여넣으세요. ③ 다시 시도하세요. 토큰 없이도 모델 파일을 직접 내려받아 아래 [수동 설치]로 설치할 수 있습니다.</string>
+    <string name="nanbeige_setup_start">다운로드 시작</string>
+    <string name="nanbeige_setup_resume">이어받기</string>
+    <string name="nanbeige_setup_retry">다시 시도</string>
+    <string name="nanbeige_setup_cancel">취소</string>
+    <string name="nanbeige_setup_downloading">다운로드 중… %1$s / %2$s · %3$s/s</string>
+    <string name="nanbeige_setup_copying">파일 복사 중… %1$s / %2$s</string>
+    <string name="nanbeige_setup_verifying">파일 크기 확인 중…</string>
+    <string name="nanbeige_setup_paused">다운로드가 멈췄습니다(%1$s / %2$s). [이어받기]로 계속할 수 있습니다.</string>
+    <string name="nanbeige_setup_insufficient_storage">저장공간이 부족합니다. 필요: %1$s, 남은 공간: %2$s. 최소 약 3.5 GB의 여유 공간이 필요합니다.</string>
+    <string name="nanbeige_setup_failed">다운로드 실패: %1$s</string>
+    <string name="nanbeige_setup_mobile_title">모바일 데이터로 다운로드할까요?</string>
+    <string name="nanbeige_setup_mobile_message">Wi-Fi가 아닌 모바일 데이터로 약 2.57 GB를 내려받으면 데이터 요금이 부과될 수 있습니다. 계속할까요?</string>
+    <string name="nanbeige_setup_mobile_continue">계속 다운로드</string>
+    <string name="nanbeige_setup_permission_needed">다운로드 폴더(Downloads/Operit/models/llama)에 모델을 저장하려면 「모든 파일 접근」 권한을 허용해야 합니다.</string>
+    <string name="nanbeige_setup_open_settings">권한 설정 열기</string>
+    <string name="nanbeige_setup_manual_title">수동 설치</string>
+    <string name="nanbeige_setup_manual_message">이미 받아 둔 모델 파일이 있다면 [파일 선택해서 설치]로 고르거나 아래 경로에 그대로 넣어 두세요. 앱을 다시 열면 자동으로 인식합니다.\n경로: %1$s</string>
+    <string name="nanbeige_setup_pick_file">파일 선택해서 설치</string>
+    <string name="nanbeige_setup_checking">모델 파일 확인 중…</string>
+    <string name="nanbeige_setup_registered">모델을 기본 llama.cpp 모델(컨텍스트 8192)로 등록하는 중…</string>
+    <string name="nanbeige_setup_register_failed">모델 설정을 저장하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="nanbeige_setup_register_retry">설정 다시 저장</string>
+</resources>

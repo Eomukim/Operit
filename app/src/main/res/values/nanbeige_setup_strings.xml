@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nanbeige_setup_title">准备 Nanbeige4.3-3B 模型</string>
+    <string name="nanbeige_setup_intro">为了一打开 Operit 就能直接使用本地智能体，应用会自动下载 Nanbeige4.3-3B-Uncensored 模型（Q4_K_M，约 2.57 GB）。如果模型文件已经存在，会直接注册并进入聊天界面。</string>
+    <string name="nanbeige_setup_model_file">模型文件：%1$s</string>
+    <string name="nanbeige_setup_model_size">文件大小：%1$s 字节（约 2.57 GB，下载后会校验大小）</string>
+    <string name="nanbeige_setup_model_repo">来源：hletrd/Nanbeige4.3-3B-Uncensored-GGUF (Apache-2.0)</string>
+    <string name="nanbeige_setup_open_model_page">打开 Hugging Face 模型页面</string>
+    <string name="nanbeige_setup_token_label">Hugging Face 令牌（可选）</string>
+    <string name="nanbeige_setup_token_hint">该模型仓库是 Hugging Face 自动批准（gated）仓库。在模型页面登录 HF 并同意条款后，生成 Read 令牌（Access Token）并粘贴到这里即可自动下载。令牌只在本应用内存中使用，不会被保存。</string>
+    <string name="nanbeige_setup_gate_error">Hugging Face 将该模型仓库限制为已登录用户（gated，HTTP 401）。① 点击上方 [打开 Hugging Face 模型页面]，登录后同意条款（自动批准）。② 在 Hugging Face 的 Settings → Access Tokens 中创建 Read 权限令牌并粘贴到上方令牌输入框。③ 再次重试。即使没有令牌，也可以直接下载模型文件并用下方 [手动安装] 安装。</string>
+    <string name="nanbeige_setup_start">开始下载</string>
+    <string name="nanbeige_setup_resume">继续下载</string>
+    <string name="nanbeige_setup_retry">重试</string>
+    <string name="nanbeige_setup_cancel">取消</string>
+    <string name="nanbeige_setup_downloading">正在下载… %1$s / %2$s · %3$s/s</string>
+    <string name="nanbeige_setup_copying">正在复制文件… %1$s / %2$s</string>
+    <string name="nanbeige_setup_verifying">正在校验文件大小…</string>
+    <string name="nanbeige_setup_paused">下载已暂停（%1$s / %2$s）。点击 [继续下载] 可接着下载。</string>
+    <string name="nanbeige_setup_insufficient_storage">存储空间不足。需要：%1$s，可用：%2$s。至少需要约 3.5 GB 的可用空间。</string>
+    <string name="nanbeige_setup_failed">下载失败：%1$s</string>
+    <string name="nanbeige_setup_mobile_title">使用移动数据下载吗？</string>
+    <string name="nanbeige_setup_mobile_message">当前不是 Wi-Fi，使用移动数据下载约 2.57 GB 可能产生流量费用。要继续吗？</string>
+    <string name="nanbeige_setup_mobile_continue">继续下载</string>
+    <string name="nanbeige_setup_permission_needed">要保存模型到下载文件夹（Downloads/Operit/models/llama），需要授予「所有文件访问」权限。</string>
+    <string name="nanbeige_setup_open_settings">打开权限设置</string>
+    <string name="nanbeige_setup_manual_title">手动安装</string>
+    <string name="nanbeige_setup_manual_message">如果已经有下载好的模型文件，可以用 [选择文件安装] 选取，或直接放到下面的路径。重新打开应用后会自动识别。\n路径：%1$s</string>
+    <string name="nanbeige_setup_pick_file">选择文件安装</string>
+    <string name="nanbeige_setup_checking">正在检查模型文件…</string>
+    <string name="nanbeige_setup_registered">正在将模型注册为默认 llama.cpp 模型（上下文 8192）…</string>
+    <string name="nanbeige_setup_register_failed">保存模型设置失败，请重试。</string>
+    <string name="nanbeige_setup_register_retry">重新保存设置</string>
+</resources>
